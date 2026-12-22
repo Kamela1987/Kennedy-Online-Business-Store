@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kennedy's Online Business Store</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#fff8ef;color:#1f1633;line-height:1.5;padding-bottom:90px}
+header{background:linear-gradient(135deg,#ff5a1f,#e0218a 55%,#6a2bd9);color:#fff;padding:28px 18px 36px;text-align:center}
+header h1{font-size:1.7rem;margin:10px 0 4px}
+main{max-width:960px;margin:auto;padding:0 14px}
+h2{margin:28px 0 12px;color:#6a2bd9}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 4px 16px #0000001a;border-top:7px solid var(--c);display:flex;flex-direction:column;gap:8px}
+.icon{font-size:2.6rem}
+.price{font-weight:800;font-size:1.15rem;color:#c2185b}
+.card p{font-size:.93rem;flex:1}
+button,.btn{border:0;border-radius:30px;padding:11px 14px;font-weight:700;font-size:.95rem;cursor:pointer;text-align:center;text-decoration:none;display:block;width:100%}
+.add{background:#ffb300;color:#1f1633}
+.wa{background:#0b7a3b;color:#fff}
+.box{background:#fff;border-radius:18px;padding:18px;box-shadow:0 4px 16px #0000001a}
+.box li{margin-left:18px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #eee}
+.row button{width:34px;padding:4px;background:#eee;color:#1f1633}
+input{width:100%;padding:11px;border:1px solid #ccc;border-radius:10px;margin:6px 0;font-size:1rem}
+#bar{position:fixed;left:0;right:0;bottom:0;background:#1f1633;padding:12px}
+#bar a{background:#ffb300;color:#1f1633;max-width:500px;margin:auto}
+nav{position:sticky;top:0;z-index:2;background:#fff;display:flex;gap:8px;overflow-x:auto;padding:10px 14px;box-shadow:0 2px 8px #0000001a}
+nav a{flex:none;text-decoration:none;color:#6a2bd9;font-weight:700;background:#f1eafd;border-radius:30px;padding:7px 14px}
+h2{scroll-margin-top:64px}
+.pic{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;cursor:zoom-in}
+.tag{font-weight:800;color:#0b7a3b}
+#zoom{border:0;padding:0;background:none;margin:auto;max-width:95vw}
+#zoom img{max-width:95vw;max-height:85vh;display:block;border-radius:12px}
+#zoom::backdrop{background:#000d}
+footer{text-align:center;padding:30px 14px;font-size:.9rem}
+html{scroll-behavior:smooth}
+header{padding:30px 18px 46px;border-radius:0 0 34px 34px}
+header h1{font-size:clamp(1.9rem,6vw,3rem);line-height:1.1;letter-spacing:-.02em;margin:14px auto 10px;max-width:700px}
+.brand{font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem;margin-top:8px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+.cta a{width:auto;padding:13px 22px}
+.gold{background:#ffd000;color:#1f1633;box-shadow:0 6px 18px #0004}
+.ghost{border:2px solid #fff;color:#fff}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px;font-size:.8rem}
+.trust div,.steps div{background:#fff;border-radius:16px;padding:14px;text-align:center;box-shadow:0 6px 20px #0000001f;font-size:.8rem}
+.trust b,.steps b{display:block;font-size:1rem}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.steps span{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#6a2bd9;color:#fff;font-weight:800;margin-bottom:6px}
+h2{font-size:1.45rem;margin-top:36px}
+h2::after{content:"";display:block;width:56px;height:5px;border-radius:5px;background:linear-gradient(90deg,#ff5a1f,#e0218a);margin-top:4px}
+.card{transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 28px #0000002b}
+.icon{background:color-mix(in srgb,var(--c) 14%,#fff);border-radius:14px;text-align:center;padding:22px 0;font-size:3.4rem}
+.final{margin-top:36px;background:linear-gradient(135deg,#6a2bd9,#e0218a);color:#fff;border-radius:22px;padding:26px 18px;text-align:center}
+.final a{max-width:320px;margin:14px auto 0}
+</style></head><body>
+<header>
+<svg width="92" height="92" viewBox="0 0 100 100" role="img" aria-label="KOBS logo">
+<circle cx="50" cy="50" r="48" fill="#fff"/>
+<path d="M36 36v-6a14 14 0 0 1 28 0v6" fill="none" stroke="#6a2bd9" stroke-width="6" stroke-linecap="round"/>
+<path d="M22 35h56l-5 48H27z" fill="#ff5a1f"/>
+<path d="M39 46v26M39 60l20-14M46 56l15 16" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div class="brand">Kennedy's Online Business Store</div>
+<h1>From China to your hands in Zambia</h1>
+<p>Shop what is available, pre-order what you want, and follow parcels as they come.</p>
+<div class="cta"><a class="btn gold" href="#s-ready">Shop now</a><a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/260977882762?text=Hello%2C%20I%20want%20you%20to%20order%20something%20for%20me.">Request any item</a></div>
+</header>
+<nav><a href="#s-ready">✅ Available</a><a href="#s-pre">⏳ Pre-order</a><a href="#s-transit">🚚 In transit</a><a href="#s-arr">📦 Arrived</a><a href="#s-serv">🛠 Services</a></nav>
+<main>
+<div class="trust"><div>📸<b>See parcels</b>Photos of goods in transit and arrived</div><div>📝<b>Clear terms</b>Deposit and waiting times shown upfront</div><div>💬<b>Direct contact</b>Order straight on WhatsApp</div></div>
+<h2 id="s-ready">✅ Available now</h2><div class="grid" id="ready"></div>
+<h2 id="s-pre">⏳ Pre-order goods</h2><div class="grid" id="preorder"></div>
+<h2 id="s-transit">🚚 Goods in transit</h2><p>Orders on their way to us.</p><br><div class="grid" id="transit"></div>
+<h2 id="s-arr">📦 Parcels that have arrived</h2><p>If you are expecting a parcel, message us to confirm yours.</p><br><div class="grid" id="arrived"></div>
+<h2 id="s-serv">Services</h2><div class="grid" id="services"></div>
+<h2>How to order</h2>
+<div class="steps"><div><span>1</span><b>Choose</b>Pick an item or send us a photo</div><div><span>2</span><b>Confirm</b>Agree the price and terms on WhatsApp</div><div><span>3</span><b>Pay</b>Pre-orders need an 80% deposit</div><div><span>4</span><b>Collect</b>Pay any balance on collection</div></div>
+<h2>Pre-order terms</h2>
+<div class="box"><ul>
+<li>80% deposit to place the order, 20% on collection.</li>
+<li>Electronics take about 2 weeks. Other items take 45 to 60 days.</li>
+<li>Payment details are sent only after you agree to these terms.</li>
+</ul></div>
+<h2 id="cartsec">Your cart</h2>
+<div class="box"><div id="cart"></div>
+<input id="name" placeholder="Your name"><input id="town" placeholder="Your town">
+<a class="btn wa" id="send" target="_blank" rel="noopener">Send order on WhatsApp</a></div>
+<div class="final"><h3>Can't find what you want?</h3><p>Send us a photo or link and ask for a quote.</p><a class="btn gold" target="_blank" rel="noopener" href="https://wa.me/260977882762?text=Hello%2C%20please%20quote%20me%20for%20this%20item.">Get a quote</a></div>
+</main>
+<footer>WhatsApp: +260 977 882 762<br>Monze, Southern Province, Zambia</footer>
+<dialog id="zoom" onclick="this.close()"><img alt="Enlarged photo"></dialog>
+<div id="bar"><a class="btn" href="#cartsec" id="count">🛒 Cart (0)</a></div>
+<script>
+const PHONE="260977882762";
+// Edit this list to add products or change prices. p:null shows "Ask for price".
+// Add ready:true to an item that is in stock; it moves to "Available now".
+const PRODUCTS=[
+{n:"Baseball cap",p:120,i:"🧢",c:"#ff5a1f",d:"Choose your style from our catalogue."},
+{n:"Android tablet",p:2500,i:"📱",c:"#6a2bd9",d:"Ask for the specifications."},
+{n:"Wallets and belts",p:null,i:"👛",c:"#e0218a",d:"Gift ideas for him."},
+{n:"Watches",p:null,i:"⌚",c:"#0097a7",d:"Gift ideas for him."},
+{n:"Grooming kits",p:null,i:"💈",c:"#ffb300",d:"A practical gift."},
+{n:"Socks and underwear",p:null,i:"🧦",c:"#0b7a3b",d:"Everyday essentials."},
+{n:"Bags and shoes",p:null,i:"👞",c:"#c62828",d:"Tell us your size and style."}
+];
+const SERVICES=[
+{n:"Order from China for me",i:"📦",c:"#ff5a1f",d:"Send a link or photo of what you want and ask for a quote."},
+{n:"CVs and cover letters",i:"📄",c:"#6a2bd9",d:"Including interview preparation."},
+{n:"Websites and business plans",i:"💻",c:"#0097a7",d:"For small businesses."},
+{n:"Passport application help",i:"🛂",c:"#0b7a3b",d:"Guidance with your application."}
+];
+const cart={},$=id=>document.getElementById(id);
+const wa=t=>"https://wa.me/"+PHONE+"?text="+encodeURIComponent(t);
+const price=x=>x.p?"K"+x.p.toLocaleString("en-US"):"Ask for price";
+const esc=t=>t.replace(/[&<>"']/g,ch=>"&#"+ch.charCodeAt(0)+";");
+const pic=(src,alt)=>`<img class="pic" loading="lazy" src="${src}" alt="${esc(alt)}" onclick="zoom(this.src)">`;
+function zoom(src){$("zoom").firstElementChild.src=src;$("zoom").showModal()}
+const card=(x,k)=>`<div class="card" style="--c:${x.c}">${x.img?pic(x.img,x.n):`<div class="icon">${x.i}</div>`}<h3>${esc(x.n)}</h3><div class="price">${price(x)}</div><p>${x.d}</p><button class="add" onclick="change(${k},1)">Add to cart</button><a class="btn wa" target="_blank" rel="noopener" href="${wa((x.ready?"Hello, is this available: ":"Hello, I want to pre-order: ")+x.n)}">${x.ready?"Order":"Pre-order"} on WhatsApp</a></div>`;
+const fill=(id,ready,empty)=>$(id).innerHTML=PRODUCTS.map((x,k)=>!!x.ready===ready?card(x,k):"").join("")||empty;
+function render(){
+fill("ready",true,`<div class="box"><p>Ask us what is in stock today.</p><br><a class="btn wa" target="_blank" rel="noopener" href="${wa("Hello, what items are available now?")}">Ask on WhatsApp</a></div>`);
+fill("preorder",false,"<p>No pre-order items at the moment.</p>");
+}
+render();
+$("services").innerHTML=SERVICES.map(x=>`<div class="card" style="--c:${x.c}"><div class="icon">${x.i}</div><h3>${x.n}</h3><p>${x.d}</p><a class="btn wa" target="_blank" rel="noopener" href="${wa("Hello, I need help with: "+x.n)}">Ask on WhatsApp</a></div>`).join("");
+function change(k,q){cart[k]=(cart[k]||0)+q;if(cart[k]<1)delete cart[k];draw()}
+function order(){
+let lines=[],total=0,unknown=false;
+for(const k in cart){const x=PRODUCTS[k],q=cart[k];lines.push(`${q} x ${x.n} (${price(x)}) - ${x.ready?"available now":"pre-order"}`);x.p?total+=x.p*q:unknown=true}
+return "Hello, I would like to order:\n"+lines.join("\n")+(total?`\nTotal of priced items: K${total.toLocaleString("en-US")}`:"")+(unknown?"\nPlease send prices for the other items.":"")+`\nName: ${$("name").value}\nTown: ${$("town").value}`}
+function draw(){
+const keys=Object.keys(cart);
+$("cart").innerHTML=keys.length?keys.map(k=>`<div class="row"><span>${esc(PRODUCTS[k].n)}<br><small>${price(PRODUCTS[k])}</small></span><span style="display:flex;gap:8px;align-items:center"><button aria-label="Remove one" onclick="change(${k},-1)">−</button>${cart[k]}<button aria-label="Add one" onclick="change(${k},1)">+</button></span></div>`).join(""):"<p>Your cart is empty.</p>";
+$("count").textContent="🛒 Cart ("+Object.values(cart).reduce((a,b)=>a+b,0)+")";
+$("send").href=keys.length?wa(order()):"#cartsec"}
+$("name").oninput=$("town").oninput=draw;draw();
+
+// PHOTOS: upload to these folders on GitHub and they appear by themselves.
+// photos/available, photos/preorder, photos/transit, photos/arrived
+// Works whatever the repository is called.
+const REPO=location.hostname.split(".")[0]+"/"+(location.pathname.split("/")[1]||location.hostname);
+async function list(folder){
+try{
+const r=await fetch(`https://api.github.com/repos/${REPO}/contents/photos/${folder}`);
+if(!r.ok)return [];
+return (await r.json()).filter(f=>/\.(jpe?g|png|webp|gif)$/i.test(f.name)).map(f=>({name:f.name,src:`photos/${folder}/${encodeURIComponent(f.name)}`}));
+}catch(e){return []}
+}
+// File name "Ladies handbag - K250.jpg" gives the name and price.
+function addPhoto(f,ready){
+const base=f.name.replace(/\.[^.]+$/,""),m=base.match(/^(.*?)\s*-\s*K\s*([\d,]+)$/i);
+const n=(m?m[1]:base).trim(),p=m?Number(m[2].replace(/,/g,"")):null;
+const old=PRODUCTS.find(x=>x.n.toLowerCase()===n.toLowerCase()&&!x.img);
+if(old){old.img=f.src;old.ready=ready;if(p)old.p=p}
+else PRODUCTS.push({n,p,ready,img:f.src,i:"🛍️",c:ready?"#0b7a3b":"#6a2bd9",d:ready?"In stock.":"Pre-order."});
+}
+const noArrived='<p>No parcel photos yet.</p>',noTransit='<p>No in-transit photos yet.</p>';
+$("transit").innerHTML=noTransit;
+const parcel=(f,alt,tag,color,btn,msg)=>`<div class="card" style="--c:${color}">${pic(f.src,alt)}<div class="tag">${tag}</div><a class="btn wa" target="_blank" rel="noopener" href="${wa(msg)}">${btn}</a></div>`;
+$("arrived").innerHTML=noArrived;
+Promise.all(["available","preorder","arrived","transit"].map(list)).then(([a,p,r,t])=>{
+a.forEach(f=>addPhoto(f,true));p.forEach(f=>addPhoto(f,false));render();draw();
+// Transit and arrived photos never show file names, so no owner's name can appear as text.
+$("transit").innerHTML=t.reverse().map(f=>parcel(f,"Goods in transit","🚚 In transit","#ff5a1f","Ask about delivery","Hello, when are the goods in transit expected?")).join("")||noTransit;
+$("arrived").innerHTML=r.reverse().map(f=>parcel(f,"Arrived parcel","✔ Arrived","#0097a7","Is this mine? Ask us","Hello, I am checking if my parcel has arrived.")).join("")||noArrived;
+});
+</script></body></html>

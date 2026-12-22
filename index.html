@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kennedy's Online Business Store</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#fff8ef;color:#1f1633;line-height:1.5;padding-bottom:90px}
+header{background:linear-gradient(135deg,#ff5a1f,#e0218a 55%,#6a2bd9);color:#fff;padding:28px 18px 36px;text-align:center}
+header h1{font-size:1.7rem;margin:10px 0 4px}
+main{max-width:960px;margin:auto;padding:0 14px}
+h2{margin:28px 0 12px;color:#6a2bd9}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 4px 16px #0000001a;border-top:7px solid var(--c);display:flex;flex-direction:column;gap:8px}
+.icon{font-size:2.6rem}
+.price{font-weight:800;font-size:1.15rem;color:#c2185b}
+.card p{font-size:.93rem;flex:1}
+button,.btn{border:0;border-radius:30px;padding:11px 14px;font-weight:700;font-size:.95rem;cursor:pointer;text-align:center;text-decoration:none;display:block;width:100%}
+.add{background:#ffb300;color:#1f1633}
+.wa{background:#0b7a3b;color:#fff}
+.box{background:#fff;border-radius:18px;padding:18px;box-shadow:0 4px 16px #0000001a}
+.box li{margin-left:18px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #eee}
+.row button{width:34px;padding:4px;background:#eee;color:#1f1633}
+input{width:100%;padding:11px;border:1px solid #ccc;border-radius:10px;margin:6px 0;font-size:1rem}
+#bar{position:fixed;left:0;right:0;bottom:0;background:#1f1633;padding:12px}
+#bar a{background:#ffb300;color:#1f1633;max-width:500px;margin:auto}
+footer{text-align:center;padding:30px 14px;font-size:.9rem}
+</style></head><body>
+<header>
+<svg width="92" height="92" viewBox="0 0 100 100" role="img" aria-label="KOBS logo">
+<circle cx="50" cy="50" r="48" fill="#fff"/>
+<path d="M36 36v-6a14 14 0 0 1 28 0v6" fill="none" stroke="#6a2bd9" stroke-width="6" stroke-linecap="round"/>
+<path d="M22 35h56l-5 48H27z" fill="#ff5a1f"/>
+<path d="M39 46v26M39 60l20-14M46 56l15 16" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<h1>Kennedy's Online Business Store</h1>
+<p>Goods ordered from China and business services. Based in Monze, Zambia.</p>
+</header>
+<main>
+<h2>Shop</h2><div class="grid" id="products"></div>
+<h2>Services</h2><div class="grid" id="services"></div>
+<h2>Pre-order terms</h2>
+<div class="box"><ul>
+<li>80% deposit to place the order, 20% on collection.</li>
+<li>Electronics take about 2 weeks. Other items take 45 to 60 days.</li>
+<li>Payment details are sent only after you agree to these terms.</li>
+</ul></div>
+<h2 id="cartsec">Your cart</h2>
+<div class="box"><div id="cart"></div>
+<input id="name" placeholder="Your name"><input id="town" placeholder="Your town">
+<a class="btn wa" id="send" target="_blank" rel="noopener">Send order on WhatsApp</a></div>
+</main>
+<footer>WhatsApp: +260 977 882 762<br>Monze, Southern Province, Zambia</footer>
+<div id="bar"><a class="btn" href="#cartsec" id="count">🛒 Cart (0)</a></div>
+<script>
+const PHONE="260977882762";
+// Edit this list to add products or change prices. price:null shows "Ask for price".
+const PRODUCTS=[
+{n:"Baseball cap",p:120,i:"🧢",c:"#ff5a1f",d:"Choose your style from our catalogue. Pre-order."},
+{n:"Android tablet",p:2500,i:"📱",c:"#6a2bd9",d:"Pre-order. Ask for the specifications."},
+{n:"Wallets and belts",p:null,i:"👛",c:"#e0218a",d:"Gift ideas for him."},
+{n:"Watches",p:null,i:"⌚",c:"#0097a7",d:"Gift ideas for him."},
+{n:"Grooming kits",p:null,i:"💈",c:"#ffb300",d:"A practical gift."},
+{n:"Socks and underwear",p:null,i:"🧦",c:"#0b7a3b",d:"Everyday essentials."},
+{n:"Bags and shoes",p:null,i:"👞",c:"#c62828",d:"Tell us your size and style."}
+];
+const SERVICES=[
+{n:"Order from China for me",i:"📦",c:"#ff5a1f",d:"Send a link or photo of what you want and ask for a quote."},
+{n:"CVs and cover letters",i:"📄",c:"#6a2bd9",d:"Including interview preparation."},
+{n:"Websites and business plans",i:"💻",c:"#0097a7",d:"For small businesses."},
+{n:"Passport application help",i:"🛂",c:"#0b7a3b",d:"Guidance with your application."}
+];
+const cart={},$=id=>document.getElementById(id);
+const wa=t=>"https://wa.me/"+PHONE+"?text="+encodeURIComponent(t);
+const price=x=>x.p?"K"+x.p.toLocaleString("en-US"):"Ask for price";
+$("products").innerHTML=PRODUCTS.map((x,k)=>`<div class="card" style="--c:${x.c}"><div class="icon">${x.i}</div><h3>${x.n}</h3><div class="price">${price(x)}</div><p>${x.d}</p><button class="add" onclick="change(${k},1)">Add to cart</button><a class="btn wa" target="_blank" rel="noopener" href="${wa("Hello, I want to ask about: "+x.n)}">Order on WhatsApp</a></div>`).join("");
+$("services").innerHTML=SERVICES.map(x=>`<div class="card" style="--c:${x.c}"><div class="icon">${x.i}</div><h3>${x.n}</h3><p>${x.d}</p><a class="btn wa" target="_blank" rel="noopener" href="${wa("Hello, I need help with: "+x.n)}">Ask on WhatsApp</a></div>`).join("");
+function change(k,q){cart[k]=(cart[k]||0)+q;if(cart[k]<1)delete cart[k];draw()}
+function order(){
+let lines=[],total=0,unknown=false;
+for(const k in cart){const x=PRODUCTS[k],q=cart[k];lines.push(`${q} x ${x.n} (${price(x)})`);x.p?total+=x.p*q:unknown=true}
+return "Hello, I would like to order:\n"+lines.join("\n")+(total?`\nTotal of priced items: K${total.toLocaleString("en-US")}`:"")+(unknown?"\nPlease send prices for the other items.":"")+`\nName: ${$("name").value}\nTown: ${$("town").value}`}
+function draw(){
+const keys=Object.keys(cart);
+$("cart").innerHTML=keys.length?keys.map(k=>`<div class="row"><span>${PRODUCTS[k].n}<br><small>${price(PRODUCTS[k])}</small></span><span style="display:flex;gap:8px;align-items:center"><button aria-label="Remove one" onclick="change(${k},-1)">−</button>${cart[k]}<button aria-label="Add one" onclick="change(${k},1)">+</button></span></div>`).join(""):"<p>Your cart is empty.</p>";
+$("count").textContent="🛒 Cart ("+Object.values(cart).reduce((a,b)=>a+b,0)+")";
+$("send").href=keys.length?wa(order()):"#cartsec"}
+$("name").oninput=$("town").oninput=draw;draw();
+</script></body></html>
